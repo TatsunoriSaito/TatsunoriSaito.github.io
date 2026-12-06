@@ -5,7 +5,11 @@
   var header = document.querySelector('.site-header');
   var nav = document.getElementById('site-nav');
   var toggle = document.querySelector('.nav-toggle');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  // Local preview sets .dev-motion on <html> (inline script in index.html): motion stays on
+  // there, so it can be checked on a machine that asks for reduced motion.
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !root.classList.contains('dev-motion');
 
   /* ---------- Header border on scroll ---------- */
   function onScroll() {
@@ -67,6 +71,110 @@
   }, { passive: true });
   window.addEventListener('resize', updateActive);
   updateActive();
+
+  /* ---------- Smooth scrolling for in-page links ---------- */
+  // Header navigation, the brand, “View Publications”, “Back to top”: scroll to the target
+  // instead of jumping. Done here rather than with CSS `scroll-behavior` alone, because
+  // browsers ignore that property when the OS has animations turned off.
+  var SCROLL = {
+    duration: [500, 1200],       // ms: shortest and longest scroll
+    perPixel: 0.2,               // ms added per pixel of distance
+    respectReducedMotion: true   // false: animate even for visitors who asked for reduced motion
+  };
+  var animateScroll = !(SCROLL.respectReducedMotion && reduceMotion);
+  var scrollRaf = 0;
+  var cancelEvents = ['wheel', 'touchstart', 'mousedown', 'keydown'];
+
+  // Where the browser itself would stop for this target (see scroll-padding-top in style.css).
+  function destinationOf(target) {
+    var pad = parseFloat(window.getComputedStyle(root).scrollPaddingTop);
+    if (isNaN(pad)) pad = header.offsetHeight + 16;
+    var y = target.getBoundingClientRect().top + window.scrollY - pad;
+    return Math.max(0, Math.min(y, root.scrollHeight - window.innerHeight));
+  }
+
+  function stopScroll() {
+    if (!scrollRaf) return;
+    window.cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
+    root.style.scrollBehavior = '';
+    cancelEvents.forEach(function (type) { window.removeEventListener(type, onUserScroll, true); });
+  }
+  // The visitor takes over (wheel, touch, scrollbar, keys): let go at once.
+  function onUserScroll(e) {
+    if (e.type === 'keydown' && e.key === 'Tab') return;
+    stopScroll();
+  }
+
+  function scrollToTarget(target, hash) {
+    stopScroll();
+    var from = window.scrollY;
+    var distance = Math.abs(destinationOf(target) - from);
+    var duration = Math.max(SCROLL.duration[0],
+      Math.min(SCROLL.duration[0] + distance * SCROLL.perPixel, SCROLL.duration[1]));
+    var startTime = 0;
+
+    // Each step sets the position directly; CSS smooth scrolling must not animate it again.
+    root.style.scrollBehavior = 'auto';
+    cancelEvents.forEach(function (type) {
+      window.addEventListener(type, onUserScroll, { capture: true, passive: true });
+    });
+
+    function step(now) {
+      if (!startTime) startTime = now;
+      var t = Math.min((now - startTime) / duration, 1);
+      var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      // Measured every frame, so a layout shift on the way does not spoil the landing.
+      window.scrollTo(0, from + (destinationOf(target) - from) * eased);
+      if (t < 1) {
+        scrollRaf = window.requestAnimationFrame(step);
+        return;
+      }
+      // Arrived: let the browser record the navigation (URL, history, focus starting point).
+      // The page is already at the target, so this does not move it.
+      if (window.location.hash !== hash) window.location.hash = hash;
+      stopScroll();
+    }
+    scrollRaf = window.requestAnimationFrame(step);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!animateScroll || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href^="#"]');
+    if (!link || link.classList.contains('skip-link')) return;
+    var hash = link.getAttribute('href');
+    if (hash.length < 2) return;
+    var target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (err) { /* malformed hash */ }
+    if (!target) return;
+    e.preventDefault();
+    scrollToTarget(target, hash);
+  });
+
+  /* ---------- Section headings: split into words for the typography reveal ---------- */
+  // Each word gets a mask and rises from behind it when the heading scrolls into view.
+  // The motion is CSS (“Typography reveal” in style.css), started by the .is-visible class
+  // that the reveal observer below puts on .section-head. Words stay whole, so kerning
+  // and line breaks are unchanged.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.querySelectorAll('.section-head h2').forEach(function (heading) {
+      if (heading.children.length) return; // plain text only
+      var words = heading.textContent.trim().split(/\s+/);
+      heading.textContent = '';
+      words.forEach(function (word, i) {
+        if (i) heading.appendChild(document.createTextNode(' '));
+        var mask = document.createElement('span');
+        var inner = document.createElement('span');
+        mask.className = 'word';
+        inner.className = 'word-inner';
+        inner.style.setProperty('--i', i);
+        inner.textContent = word;
+        mask.appendChild(inner);
+        heading.appendChild(mask);
+      });
+    });
+  }
 
   /* ---------- Reveal on scroll ---------- */
   var reveals = document.querySelectorAll('.reveal');

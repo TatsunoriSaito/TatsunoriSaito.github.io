@@ -2,7 +2,8 @@
 
 Personal academic website of **Tatsunori Saito** (Ph.D. Student, Keio University), served by GitHub Pages at <https://tatsunorisaito.github.io/>.
 
-Plain static HTML/CSS/JS — no build step, no dependencies.
+Plain static HTML/CSS/JS — no build step. The only dependency is a vendored copy of Three.js
+for the hero background.
 
 ## Structure
 
@@ -10,7 +11,10 @@ Plain static HTML/CSS/JS — no build step, no dependencies.
 index.html                  All sections: Home, About, Research, Publications, CV, Contact
 404.html                    Not-found page
 assets/css/style.css        Styles (design tokens at the top: colors, fonts, spacing)
-assets/js/main.js           Mobile nav, scroll spy, reveal animation, publication filter, BibTeX copy
+assets/js/main.js           Mobile nav, scroll spy, smooth scrolling for in-page links, reveal and heading animation, publication filter, BibTeX copy
+assets/js/opening.js        Opening film (WebGL, self-contained; settings in CONFIG at the top)
+assets/js/hero.js           Hero background: 3D particle sphere (Three.js + GLSL; settings in CONFIG at the top)
+assets/vendor/three/        Three.js r185, unmodified official build (MIT) — used only by hero.js
 assets/img/                 favicon.svg, profile-placeholder.svg, og-image.png (social preview)
 assets/cv/                  Tatsunori_Saito_CV.pdf (placeholder)
 robots.txt, sitemap.xml     SEO
@@ -54,9 +58,79 @@ Copy an existing `<li class="pub">` inside the right year group (or copy a whole
 - Optional extras: `<span class="pub-status">Under review</span>` after the title, `<p class="pub-award">…</p>` for an award, and a `BibTeX` button with `<pre class="bibtex" hidden><code>…</code></pre>` (see the IEEE TRS entry).
 - Filter counts update automatically.
 
-### Changing the accent color
+### Colors
 
-Edit `--accent`, `--accent-hover`, `--accent-soft`, and `--accent-line` at the top of `assets/css/style.css`.
+The palette is monochrome (dark background, same `#050506` as the opening). One accent color
+is reserved for things that must be found at a glance: links, keyboard focus, the current
+navigation item, hover on publication links, the “First-authored only” toggle, and awards.
+Everything else is told apart by brightness (e.g. the Journal / Int’l / Domestic badges).
+
+To change the accent, edit `--accent`, `--accent-hover`, `--accent-soft`, and `--accent-line`
+at the top of `assets/css/style.css`. Printing switches back to a light palette.
+
+## Opening animation
+
+`assets/js/opening.js` plays a ~3 s opening film, “From signal to intelligence”, on the first
+visit of a browser session: a scan line acquires a noisy waveform (**Acquire**), the waveform
+unfolds into a 3D point cloud — it is the cross-section of a radial wave (**Reconstruct**),
+the cloud converges into the “TS.” logo (**Identify**), and the logo travels to the header
+while the hero elements rise in sequence (**Reveal**).
+
+It is one self-contained file (vanilla JS + WebGL/GLSL, no libraries), loaded by a single
+`<script>` tag in the `<head>` of `index.html`; remove that tag to disable it entirely.
+
+- **Tuning:** edit `CONFIG` at the top of the file — colors, particle counts, timing of every
+  phase, camera angle, wave shape, typography, and the order in which hero elements appear
+  (`reveal.sequence`).
+- **Coupling with the page:** `colors.background` must equal `--bg` in `style.css`, and the
+  logo lands on `.site-header .brand-mark`, which is typeset identically (Inter 600,
+  `letter-spacing: -0.045em`). Change them together.
+- **When it plays:** once per session (`sessionStorage`), never when the visitor has
+  `prefers-reduced-motion` enabled. Any click, key press, or scroll skips it.
+- **Performance:** particles are animated entirely in the vertex shader. Narrow screens get
+  fewer particles and a lower pixel ratio, slow devices are downgraded automatically, and
+  without WebGL only the typography and the page transition play. All GPU resources and
+  listeners are released when it ends.
+- **Development:** on `localhost` / `file://` it plays on every load, even with reduced
+  motion enabled. On any host, `?opening=play` forces it and `?opening=off` disables it.
+  From the console, `OpeningAnimation.play()` replays it without reloading.
+
+## Hero background
+
+`assets/js/hero.js` draws a slowly rotating particle sphere behind the hero, centered on the
+portrait (on phones: half off the right edge, dimmed). It is an ES module that imports the
+vendored Three.js on demand, so it never blocks the page; without WebGL2 nothing is loaded
+or drawn.
+
+- **What it shows:** particles on a Fibonacci lattice. Waves travelling from moving sources
+  on the sphere interfere; the result drives both the radial relief and the brightness. A
+  latitude ring scans pole to pole, a smaller core counter-rotates, and two orbits circle it.
+- **Link with the opening:** `opening.js` dispatches `opening:reveal` on `window`. The sphere
+  then opens as a flat disc at the point where the opening's point cloud converged, curls up
+  into a sphere (an area-preserving map), and moves to its place. Without the opening it
+  opens in place.
+- **Mouse:** particles move away from the pointer and close back in about 0.6 s after it
+  has passed (the pointer's recent path is sent to the shader as a polyline). Mouse only;
+  touch does nothing.
+- **Tuning:** edit `CONFIG` at the top of the file — particle counts, placement and size,
+  brightness, wave sources, rotation, parallax, the mouse reaction (`interact`), and the
+  timing of the entrance.
+- **Behavior:** drawing stops while the hero is off screen or the tab is hidden. With
+  `prefers-reduced-motion` it draws a single still frame (on `localhost` it animates anyway).
+  `?hero=off` disables it, `?hero=static` forces the still frame, `?hero=play` forces motion.
+- **Updating Three.js:** replace the two files in `assets/vendor/three/` with
+  `build/three.module.min.js` and `build/three.core.min.js` from the npm package `three`.
+
+## Scroll animations
+
+Blocks with the class `reveal` fade in when they scroll into view. Section headers
+(`.section-head`) get a typographic sequence instead: the number, the rule next to it, the
+title rising word by word from behind a mask, then the intro text. `main.js` wraps the words;
+the motion and its timing are CSS (“Typography reveal” in `style.css`).
+
+Visitors whose OS asks for reduced motion get no scroll animation, no smooth scrolling, a
+still hero background, and no opening. On `localhost` the inline script in `index.html` adds
+`dev-motion` to `<html>`, which keeps all of it on so it can be checked on any machine.
 
 ## Local preview
 
@@ -64,6 +138,14 @@ Edit `--accent`, `--accent-hover`, `--accent-soft`, and `--accent-line` at the t
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+Open the site through this server, not as a `file://` URL: browsers do not load ES modules
+(the hero background) from local files.
+
+Browsers keep CSS and JS in their cache, and a normal reload does not always fetch them
+again. If a change does not show up, reload with Ctrl+Shift+R (Cmd+Shift+R on macOS). The
+`?v=…` on the stylesheet and script URLs in `index.html` and `404.html` does the same for
+visitors: bump it when you change `style.css` or a script.
 
 ## Private analytics
 
