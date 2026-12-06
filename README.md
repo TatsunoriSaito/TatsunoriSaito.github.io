@@ -14,6 +14,7 @@ assets/css/style.css        Styles (design tokens at the top: colors, fonts, spa
 assets/js/main.js           Mobile nav, scroll spy, smooth scrolling for in-page links, reveal and heading animation, publication filter, BibTeX copy
 assets/js/opening.js        Opening film (WebGL, self-contained; settings in CONFIG at the top)
 assets/js/hero.js           Hero background: 3D particle sphere (Three.js + GLSL; settings in CONFIG at the top)
+assets/js/scroll-scale.js   Scroll progress indicator at the right edge (SVG; settings in CONFIG at the top)
 assets/vendor/three/        Three.js r185, unmodified official build (MIT) — used only by hero.js
 assets/img/                 favicon.svg, profile-placeholder.svg, og-image.png (social preview)
 assets/cv/                  Tatsunori_Saito_CV.pdf (placeholder)
@@ -131,6 +132,19 @@ the motion and its timing are CSS (“Typography reveal” in `style.css`).
 Visitors whose OS asks for reduced motion get no scroll animation, no smooth scrolling, a
 still hero background, and no opening. On `localhost` the inline script in `index.html` adds
 `dev-motion` to `<html>`, which keeps all of it on so it can be checked on any machine.
+
+## Scroll progress indicator
+
+`assets/js/scroll-scale.js` adds a radar range scale 26 px from the right edge: a hairline
+with ticks every 0.05, a white dot at the current position, and the progress as a number
+from 0.00 to 1.00. While the page scrolls, the line near the dot ripples like a received
+signal; the amplitude follows the scroll speed and decays when scrolling stops, after which
+nothing is drawn until the next scroll.
+
+It is shown on screens at least 1200 px wide (the query is in both `CONFIG.mediaQuery` and
+“Scroll scale” in `style.css`), never receives clicks, and leaves the native scrollbar alone.
+With reduced motion only the dot and the number move. Remove its `<script>` tag in
+`index.html` to disable it.
 
 ## Local preview
 
