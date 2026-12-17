@@ -61,13 +61,13 @@ Copy an existing `<li class="pub">` inside the right year group (or copy a whole
 
 ### Colors
 
-The palette is monochrome (dark background, same `#050506` as the opening). One accent color
+The palette is monochrome (near-white background, same `#fafafa` as the opening). One accent color
 is reserved for things that must be found at a glance: links, keyboard focus, the current
 navigation item, hover on publication links, the “First-authored only” toggle, and awards.
 Everything else is told apart by brightness (e.g. the Journal / Int’l / Domestic badges).
 
 To change the accent, edit `--accent`, `--accent-hover`, `--accent-soft`, and `--accent-line`
-at the top of `assets/css/style.css`. Printing switches back to a light palette.
+at the top of `assets/css/style.css`. Printing uses a plain white palette.
 
 ## Opening animation
 
@@ -136,7 +136,7 @@ still hero background, and no opening. On `localhost` the inline script in `inde
 ## Scroll progress indicator
 
 `assets/js/scroll-scale.js` adds a radar range scale 26 px from the right edge: a hairline
-with ticks every 0.05, a white dot at the current position, and the progress as a number
+with ticks every 0.05, a dot at the current position, and the progress as a number
 from 0.00 to 1.00. While the page scrolls, the line near the dot ripples like a received
 signal; the amplitude follows the scroll speed and decays when scrolling stops, after which
 nothing is drawn until the next scroll.

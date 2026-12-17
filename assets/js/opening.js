@@ -36,9 +36,9 @@
     skipFade: 0.45,                  // クリック・キー・スクロールでスキップしたときのフェード
 
     colors: {
-      background: '#050506',         // メインページの --bg と同じ値にしておく
-      primary: '#F5F5F5',
-      secondary: '#808080'
+      background: '#FAFAFA',         // メインページの --bg と同じ値にしておく
+      primary: '#111114',
+      secondary: '#67676F'
     },
 
     // 描画負荷。画面幅で desktop / mobile を選び、処理落ちを検出したら low に落とす

@@ -35,7 +35,7 @@ const CONFIG = {
   queryParam: 'hero',                // ?hero=off | static | play
   devAlwaysAnimate: true,            // 開発環境では prefers-reduced-motion でも動かす
   container: '.hero',                // canvas を敷くセクション
-  color: '#F5F5F5',                  // オープニングの primary と同じ値
+  color: '#111114',                  // オープニングの primary と同じ値
 
   // 粒子数（合計が 2,000〜5,000 に収まるようにする）
   quality: {

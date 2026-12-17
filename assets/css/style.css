@@ -6,27 +6,27 @@
 
 /* ---------- Design tokens ---------- */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg: #050506;              /* same value as the opening animation background */
-  --bg-alt: #09090b;
-  --surface: #0c0c0f;
-  --text: #f5f5f5;
-  --text-soft: #c2c2c8;
-  --muted: #86868d;
-  --border: #1b1b20;
-  --border-strong: #303037;
+  --bg: #fafafa;              /* same value as the opening animation background */
+  --bg-alt: #f2f2f4;
+  --surface: #ffffff;
+  --text: #111114;
+  --text-soft: #3c3c43;
+  --muted: #67676f;
+  --border: #e4e4e8;
+  --border-strong: #cdcdd3;
 
-  --text-strong: #ffffff;
-  --line: #55555c;            /* hairlines that must stay visible: bullets, timeline dots, underlines */
+  --text-strong: #000000;
+  --line: #9a9aa2;            /* hairlines that must stay visible: bullets, timeline dots, underlines */
 
   /* The palette is monochrome. This single accent is reserved for things that must be
      found at a glance: links, keyboard focus, the current nav item, and awards. */
-  --accent: #8fb6e8;
-  --accent-hover: #b9d3f4;
-  --accent-soft: #0e1622;
-  --accent-line: #3b5676;
-  --on-accent: #050506;       /* text placed on accent or light fills */
+  --accent: #1d5c96;
+  --accent-hover: #164a7a;
+  --accent-soft: #edf3f9;
+  --accent-line: #9dbad6;
+  --on-accent: #ffffff;       /* text placed on accent or dark fills */
 
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -39,8 +39,8 @@
   --radius-sm: 8px;
   --header-h: 64px;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
-  --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px -12px rgba(0, 0, 0, .8);
+  --shadow-sm: 0 1px 2px rgba(17, 17, 20, .05);
+  --shadow-md: 0 1px 2px rgba(17, 17, 20, .05), 0 12px 32px -12px rgba(17, 17, 20, .16);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);   /* long, soft landing: typography reveal */
 }
@@ -186,7 +186,7 @@ strong { color: var(--text); font-weight: 600; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   height: var(--header-h);
-  background: rgba(5, 5, 6, .78);
+  background: rgba(250, 250, 250, .82);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
@@ -310,7 +310,7 @@ strong { color: var(--text); font-weight: 600; }
   padding: 5px 12px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: rgba(12, 12, 15, .72);
+  background: rgba(255, 255, 255, .72);
   color: var(--text-soft);
   font-size: .85rem; font-weight: 500;
 }
@@ -340,7 +340,7 @@ strong { color: var(--text); font-weight: 600; }
   font-size: .88rem; line-height: 1.55; color: var(--muted);
 }
 .hero-portrait figcaption strong { display: block; font-size: .95rem; margin-bottom: 2px; }
-/* Text that can sit over the background particles keeps a soft dark edge around the glyphs. */
+/* Text that can sit over the background particles keeps a soft background-colored edge around the glyphs. */
 .hero .lead, .hero-portrait figcaption, .social-links a { text-shadow: 0 0 3px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--bg); }
 
 /* ---------- News ---------- */
@@ -599,7 +599,7 @@ strong { color: var(--text); font-weight: 600; }
   color: var(--muted);
   font-size: .8em; font-variant-numeric: tabular-nums;
 }
-.filter-btn.is-active .filter-count { color: rgba(5, 5, 6, .6); }
+.filter-btn.is-active .filter-count { color: rgba(255, 255, 255, .7); }
 .filter-first { margin-left: auto; }
 .filter-first.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
