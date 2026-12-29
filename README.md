@@ -71,6 +71,9 @@ at the top of `assets/css/style.css`. Printing uses a plain white palette.
 
 ## Opening animation
 
+**Currently turned off:** its `<script>` tag in the `<head>` of `index.html` is commented
+out. Restore the tag to turn it back on; everything below applies once it is loaded.
+
 `assets/js/opening.js` plays a ~3 s opening film, “From signal to intelligence”, on the first
 visit of a browser session: a scan line acquires a noisy waveform (**Acquire**), the waveform
 unfolds into a 3D point cloud — it is the cross-section of a radial wave (**Reconstruct**),
