@@ -8,15 +8,15 @@ for the hero background.
 ## Structure
 
 ```
-index.html                  All sections: Home, About, Research, Publications, CV, Contact
+index.html                  All sections: Home, About, Research, Publications, Software, CV, Contact
 404.html                    Not-found page
 assets/css/style.css        Styles (design tokens at the top: colors, fonts, spacing)
-assets/js/main.js           Mobile nav, scroll spy, smooth scrolling for in-page links, reveal and heading animation, publication filter, BibTeX copy
+assets/js/main.js           Mobile nav, scroll spy, smooth scrolling for in-page links, reveal and heading animation, publication filter, BibTeX copy, demo videos
 assets/js/opening.js        Opening film (WebGL, self-contained; settings in CONFIG at the top)
 assets/js/hero.js           Hero background: 3D particle sphere (Three.js + GLSL; settings in CONFIG at the top)
 assets/js/scroll-scale.js   Scroll progress indicator at the right edge (SVG; settings in CONFIG at the top)
 assets/vendor/three/        Three.js r185, unmodified official build (MIT) — used only by hero.js
-assets/img/                 favicon.svg, profile-placeholder.svg, og-image.png (social preview)
+assets/img/                 favicon.svg, profile-placeholder.svg, og-image.png (social preview), software/ (demos)
 assets/cv/                  Tatsunori_Saito_CV.pdf (placeholder)
 robots.txt, sitemap.xml     SEO
 .nojekyll                   Serve files as-is (skip Jekyll)
@@ -58,6 +58,17 @@ Copy an existing `<li class="pub">` inside the right year group (or copy a whole
 - Japanese entries: add `lang="ja"` to the `<li>` and use `badge-domestic` / `Domestic`.
 - Optional extras: `<span class="pub-status">Under review</span>` after the title, `<p class="pub-award">…</p>` for an award, and a `BibTeX` button with `<pre class="bibtex" hidden><code>…</code></pre>` (see the IEEE TRS entry).
 - Filter counts update automatically.
+
+### Adding software
+
+Copy the `<article class="software">` in `#software`, newest first, and give its `<h3>` an `id` of its own (used by
+`aria-labelledby`). Keep the summary to two or three sentences, and state only what the released version does.
+
+- The `<figure class="software-figure">` is optional; without it the text takes the full width. It holds an `<img>` or a
+  `<video>` (16:9) inside `<div class="software-media">`.
+- Videos never start by themselves: `main.js` shows the `poster` with a “Play demo” button and turns on the browser's
+  controls when it is pressed. Use a short, silent H.264 file with `preload="none"`, so that it is loaded only on demand.
+- The demo of Manim Studio is `docs/images/demo.gif` of its repository, converted to MP4.
 
 ### Colors
 

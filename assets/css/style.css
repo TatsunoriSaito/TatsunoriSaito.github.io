@@ -1,7 +1,7 @@
 /* ==========================================================================
    Tatsunori Saito — Academic Website
    Structure: tokens · base · layout · header · hero · sections · research
-              publications · cv · contact · footer · motion · responsive
+              publications · software · cv · contact · footer · motion · responsive
    ========================================================================== */
 
 /* ---------- Design tokens ---------- */
@@ -603,6 +603,61 @@ strong { color: var(--text); font-weight: 600; }
 .filter-first { margin-left: auto; }
 .filter-first.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
+/* ---------- Software & Tools ---------- */
+/* Rows like the publication years: year · text · figure (optional). */
+.software {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+.software:last-child { border-bottom: 1px solid var(--border); }
+.software:has(.software-figure) { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 380px); column-gap: 24px; }
+.software-year {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.software-main { font-size: .98rem; }
+.software-main .card-tag { margin-top: 8px; }
+.software-main h3 { font-size: 1.35rem; margin-bottom: 12px; }
+.software-features { display: grid; gap: 8px; margin: 16px 0 18px; font-size: .94rem; line-height: 1.6; }
+.software-features li { position: relative; padding-left: 18px; }
+.software-features li::before {
+  content: "";
+  position: absolute; left: 0; top: .62em;
+  width: 6px; height: 6px;
+  border-radius: 50%; border: 1.5px solid var(--line);
+}
+.software-meta { margin-bottom: 20px; color: var(--muted); font-size: .88rem; }
+.software-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: .95rem; font-weight: 500; }
+.software-links svg { width: 18px; height: 18px; fill: currentColor; }
+
+.software-figure { margin: 8px 0 0 16px; }
+.software-media { position: relative; }
+.software-media :is(img, video) {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+/* Added by main.js; without it, the browser's own controls are there from the start. */
+.software-play {
+  position: absolute; left: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 13px 5px 10px;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: .82rem; font-weight: 500; line-height: 1.5;
+  cursor: pointer;
+  transition: border-color .2s var(--ease);
+}
+.software-play:hover { border-color: var(--text); }
+.software-play[hidden] { display: none; }
+.software-play svg { width: 14px; height: 14px; fill: currentColor; }
+.software-figure figcaption { margin-top: 10px; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+
 /* ---------- CV ---------- */
 .cv-grid {
   display: grid;
@@ -770,6 +825,13 @@ strong { color: var(--text); font-weight: 600; }
   .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: 1fr 1fr; }
   .contact-card:last-child { grid-column: 1 / -1; }
+
+  /* Seven items beside the name, down to where the menu button takes over. */
+  .site-nav a { padding: 8px; }
+  .site-nav a::after { left: 8px; right: 8px; }
+
+  .software:has(.software-figure) { grid-template-columns: 96px minmax(0, 1fr); }
+  .software-figure { grid-column: 2; max-width: 520px; margin-left: 0; }
 }
 
 @media (max-width: 760px) {
@@ -817,6 +879,9 @@ strong { color: var(--text); font-weight: 600; }
   .pub-venue-badge { justify-self: start; padding: 2px 10px; }
   .filter-first { margin-left: 0; }
 
+  .software, .software:has(.software-figure) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .software-figure { grid-column: auto; max-width: none; }
+
   .section-head-row { align-items: flex-start; }
 }
 
@@ -838,12 +903,13 @@ strong { color: var(--text); font-weight: 600; }
     --accent: #1d5c96; --accent-hover: #164a7a; --accent-soft: #edf3f9; --accent-line: #c9dbec;
     --on-accent: #ffffff;
   }
-  .site-header, .pub-filters, .hero-actions, .back-to-top, .nav-toggle, .hero-field, .scroll-scale { display: none !important; }
+  .site-header, .pub-filters, .hero-actions, .back-to-top, .nav-toggle, .hero-field, .scroll-scale, .software-play { display: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .js .section-head .section-kicker, .js .section-head .section-intro { opacity: 1 !important; transform: none !important; }
   .js .section-head .word-inner, .js .section-head .section-kicker::after { transform: none !important; }
   .section { padding: 24px 0; }
   .section-alt { background: none; border: 0; }
   .research-card, .cv-block, .contact-card { box-shadow: none; break-inside: avoid; }
+  .software { break-inside: avoid; }
   a { color: inherit; }
 }

@@ -289,6 +289,32 @@
     });
   });
 
+  /* ---------- Demo videos: a still picture until the visitor starts them ---------- */
+  document.querySelectorAll('.software-media video').forEach(function (video) {
+    var play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'software-play';
+    play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play demo';
+    video.controls = false;
+    video.parentNode.appendChild(play);
+
+    play.addEventListener('click', function () {
+      play.hidden = true;
+      video.controls = true;
+      video.focus();
+      video.play().catch(function () { /* the controls are there to try again */ });
+    });
+    // At the end: back to the still picture, except in full screen, where the button cannot be seen.
+    video.addEventListener('ended', function () {
+      if (document.fullscreenElement) return;
+      var hadFocus = document.activeElement === video;
+      video.controls = false;
+      video.load();
+      play.hidden = false;
+      if (hadFocus) play.focus({ preventScroll: true });
+    });
+  });
+
   /* ---------- Email (assembled at runtime to deter scrapers) ---------- */
   document.querySelectorAll('.email-link').forEach(function (a) {
     var addr = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');

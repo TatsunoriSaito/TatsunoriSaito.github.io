@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261218">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231">
 
   <script type="application/ld+json">
   {
@@ -79,6 +79,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#publications">Publications</a></li>
+          <li><a href="#software">Software</a></li>
           <li><a href="#cv">CV</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -719,12 +720,69 @@
       </div>
     </section>
 
+    <!-- ============ Software & Tools ============ -->
+    <section class="section" id="software" aria-labelledby="software-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">04</p>
+          <h2 id="software-title">Software &amp; Tools</h2>
+          <p class="section-intro">
+            Open-source software I develop to support research and scientific communication.
+          </p>
+        </header>
+
+        <!--
+          One <article class="software"> per tool, newest first. The <figure> is optional: without it,
+          the text takes the full width. See “Adding software” in README.md.
+        -->
+        <div class="software-list">
+          <article class="software reveal" aria-labelledby="software-manim-studio">
+            <p class="software-year">2026</p>
+            <div class="software-main">
+              <p class="card-tag">Scientific Visualization</p>
+              <h3 id="software-manim-studio">Manim Studio for PowerPoint</h3>
+              <p>
+                A tool for scientific visualization in research talks and teaching. It places
+                animations written in Python with the Manim library on ordinary PowerPoint slides,
+                where they advance click by click, and updates them with one command when the
+                underlying code or data change.
+              </p>
+              <ul class="software-features">
+                <li><strong>Step-by-step explanation.</strong> Derivations, algorithms, and model architectures unfold one click at a time; titles and text stay editable in PowerPoint.</li>
+                <li><strong>Updates from code and data.</strong> Only animations that have changed are rendered again; position, size, and click order are preserved.</li>
+                <li><strong>Figures for papers.</strong> The same scenes, and Matplotlib plots, export as vector figures in the column width and font of a venue.</li>
+                <li><strong>Self-contained decks.</strong> Finished presentations play in PowerPoint on Windows without Manim, Python, or an add-in.</li>
+              </ul>
+              <p class="software-meta">Python · Windows / WSL 2 · MIT License</p>
+              <div class="software-links">
+                <a class="btn btn-ghost" href="https://github.com/TatsunoriSaito/manim-studio-for-powerpoint" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+                  View on GitHub
+                </a>
+                <a href="https://github.com/TatsunoriSaito/manim-studio-for-powerpoint#documentation" target="_blank" rel="noopener">Documentation</a>
+              </div>
+            </div>
+            <figure class="software-figure">
+              <div class="software-media">
+                <video controls muted playsinline preload="none" width="880" height="496"
+                       poster="assets/img/software/manim-studio-demo.webp"
+                       aria-label="Demo of Manim Studio for PowerPoint: a Fourier series and an attention mechanism, built up step by step on PowerPoint slides">
+                  <source src="assets/img/software/manim-studio-demo.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Two slides of the example deck: the figures are Manim animations, titles and text are PowerPoint text (20 s, no sound).</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CV ============ -->
     <section class="section section-alt" id="cv" aria-labelledby="cv-title">
       <div class="container">
         <header class="section-head section-head-row reveal">
           <div>
-            <p class="section-kicker">04</p>
+            <p class="section-kicker">05</p>
             <h2 id="cv-title">Curriculum Vitae</h2>
           </div>
           <!-- CV download: uncomment once assets/cv/Tatsunori_Saito_CV.pdf is ready
@@ -786,7 +844,7 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">05</p>
+          <p class="section-kicker">06</p>
           <h2 id="contact-title">Contact</h2>
           <p class="section-intro">
             I welcome inquiries about research collaboration, datasets, and speaking opportunities.
@@ -829,12 +887,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Tatsunori Saito</p>
-      <p class="muted">Last updated: <time datetime="2026-09">September 2026</time></p>
+      <p class="muted">Last updated: <time datetime="2026-12">December 2026</time></p>
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261218" defer></script>
+  <script src="assets/js/main.js?v=20261231" defer></script>
   <!-- Hero background (Three.js). A module, so it never blocks the page; Three.js is loaded on demand. -->
   <script type="module" src="assets/js/hero.js?v=20261218"></script>
   <!-- Scroll progress indicator (range scale at the right edge) -->
