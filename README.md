@@ -8,15 +8,18 @@ for the hero background.
 ## Structure
 
 ```
-index.html                  All sections: Home, About, Research, Publications, Software, CV, Contact
+index.html                  Top page: Home, News, About, Research (with figures), selected Publications, Software, CV, Contact
+publications.html           Full publication list by category (journal, international, domestic)
 404.html                    Not-found page
 assets/css/style.css        Styles (design tokens at the top: colors, fonts, spacing)
-assets/js/main.js           Mobile nav, scroll spy, smooth scrolling for in-page links, reveal and heading animation, publication filter, BibTeX copy, demo videos
+assets/js/main.js           Mobile nav, scroll spy, smooth scrolling for in-page links, reveal and heading animation, “First-authored only” toggle, BibTeX copy, demo videos, research animation
 assets/js/opening.js        Opening film (WebGL, self-contained; settings in CONFIG at the top)
 assets/js/hero.js           Hero background: 3D particle sphere (Three.js + GLSL; settings in CONFIG at the top)
 assets/js/scroll-scale.js   Scroll progress indicator at the right edge (SVG; settings in CONFIG at the top)
 assets/vendor/three/        Three.js r185, unmodified official build (MIT) — used only by hero.js
-assets/img/                 favicon.svg, profile-placeholder.svg, og-image.png (social preview), software/ (demos)
+assets/img/                 favicon.svg, profile-placeholder.svg, og-image.png (social preview), software/ (demos),
+                            research/ (Research figures and the still of the animation)
+assets/video/                Research animation (WebM and MP4, silent)
 assets/cv/                  Tatsunori_Saito_CV.pdf (placeholder)
 robots.txt, sitemap.xml     SEO
 .nojekyll                   Serve files as-is (skip Jekyll)
@@ -33,31 +36,54 @@ Search `index.html` for `TODO` and `[` / `20XX` / `YOUR_`. In particular:
 | Email | `data-user` / `data-domain` on `.email-link` in Contact (assembled by JS to deter scrapers) |
 | Lab, advisor, degree years | About and CV sections |
 | News | `#news` list, newest first |
-| Publications | `#publications` — see below |
+| Publications | `publications.html`, and the selected papers in `#publications` of `index.html` — see below |
 | CV PDF | Replace `assets/cv/Tatsunori_Saito_CV.pdf` (keep the filename or update both links) |
 
 ### Adding a publication
 
-Copy an existing `<li class="pub">` inside the right year group (or copy a whole `.pub-year-group` for a new year). Within a year, entries are ordered journal → international → domestic.
+The full list is in `publications.html`, one `<section class="pub-category">` per category
+(`#journal`, `#international`, `#domestic`), newest first. Copy an entry to the top of its category
+and give it the next number: the newest journal paper after J3 is J4, and so on. Numbers are never
+reused, so existing ones do not change.
 
 ```html
 <li class="pub" data-type="international" data-first="true">   <!-- journal | international | domestic -->
-  <span class="pub-venue-badge badge-international">Int’l Conf.</span>
+  <p class="pub-id"><span class="pub-key">C16</span><span class="pub-year">2027</span></p>
   <div class="pub-main">
     <p class="pub-title">Paper title</p>
-    <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Coauthor, and Takeshi Toda</p>
-    <p class="pub-venue"><em>Conference name</em>, P1-01, Nov. 2026.</p>
-    <div class="pub-links">
+    <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Coauthor, and Tomoaki Ohtsuki</p>
+    <p class="pub-venue"><em>Conference name</em>, City, Country, Month 2027.</p>
+    <p class="pub-links">
       <a href="https://doi.org/..." class="pub-link" target="_blank" rel="noopener">DOI</a>
-    </div>
+    </p>
   </div>
 </li>
 ```
 
-- `data-first="true"` marks first-authored papers (used by the “First-authored only” filter).
-- Japanese entries: add `lang="ja"` to the `<li>` and use `badge-domestic` / `Domestic`.
-- Optional extras: `<span class="pub-status">Under review</span>` after the title, `<p class="pub-award">…</p>` for an award, and a `BibTeX` button with `<pre class="bibtex" hidden><code>…</code></pre>` (see the IEEE TRS entry).
-- Filter counts update automatically.
+- `data-first="true"` marks first-authored papers (used by the “First-authored only” toggle).
+- Update the counts by hand: the number after the category in `.pub-index` and in `.pub-category-count`
+  (both carry `data-count="…"`; the toggle recomputes them, but the page shows the written numbers first).
+- Japanese entries: add `lang="ja"` to the `<li>`.
+- Optional extras: `<span class="pub-status">Under review</span>` after the title, `<p class="pub-award">…</p>` for an
+  award, and a `BibTeX` button with `<pre class="bibtex" hidden><code>…</code></pre>` (see J2).
+- **Top page.** `#publications` in `index.html` shows two or three selected papers in the same format; the label is the
+  type (“Journal”, “Conference”) instead of the number. Copy an entry from `publications.html` to change them.
+
+### Research figures
+
+The two figures in `#research` are drawn from real data; nothing in them is invented. The scripts and data that
+make them are kept outside this repository.
+
+- **Figure 1** (`assets/img/research/vital-signs.svg`; `vital-signs-narrow.svg` for screens up to 720 px): an
+  excerpt of a radar recording from Schellenberger et al., *Scientific Data* 2020
+  ([dataset](https://doi.org/10.6084/m9.figshare.12186516), CC BY 4.0).
+- **Figure 2** (`assets/video/pose-lunge.webm` and `.mp4`, still `assets/img/research/pose-lunge-poster.webp`):
+  adapted from mmRadPose (Engel et al., 2025, [dataset](https://doi.org/10.5281/zenodo.14738837), CC BY-SA 4.0).
+  Because of the ShareAlike term, these three files are shared under CC BY-SA 4.0 as well.
+- Both licenses require the credit in the caption: keep it when a caption is changed.
+- Labels, color bar, legend and the Play/Pause button of Figure 2 are HTML (`.motion-*` in `style.css`).
+  `main.js` plays the video only while it is on screen and the tab is visible; visitors who ask for reduced
+  motion see the still picture until they press Play. Without JS, the browser's own controls are shown instead.
 
 ### Adding software
 
@@ -74,8 +100,11 @@ Copy the `<article class="software">` in `#software`, newest first, and give its
 
 The palette is monochrome (near-white background, same `#fafafa` as the opening). One accent color
 is reserved for things that must be found at a glance: links, keyboard focus, the current
-navigation item, hover on publication links, the “First-authored only” toggle, and awards.
-Everything else is told apart by brightness (e.g. the Journal / Int’l / Domestic badges).
+navigation item, publication links, the “First-authored only” toggle, awards, and the measured
+signals in the research figures. Everything else is told apart by brightness.
+
+There are no boxes or cards: content is set in columns and separated by hairline rules, and each
+section heading sits under a rule across the page.
 
 To change the accent, edit `--accent`, `--accent-hover`, `--accent-soft`, and `--accent-line`
 at the top of `assets/css/style.css`. Printing uses a plain white palette.
@@ -139,8 +168,8 @@ or drawn.
 ## Scroll animations
 
 Blocks with the class `reveal` fade in when they scroll into view. Section headers
-(`.section-head`) get a typographic sequence instead: the number, the rule next to it, the
-title rising word by word from behind a mask, then the intro text. `main.js` wraps the words;
+(`.section-head`) get a typographic sequence instead: the rule above the heading draws from the
+left, the title rises word by word from behind a mask, then the intro text follows. `main.js` wraps the words;
 the motion and its timing are CSS (“Typography reveal” in `style.css`).
 
 Visitors whose OS asks for reduced motion get no scroll animation, no smooth scrolling, a

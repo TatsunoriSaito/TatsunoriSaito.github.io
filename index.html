@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270102">
 
   <script type="application/ld+json">
   {
@@ -78,7 +78,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
+          <li><a href="publications.html" data-section="publications">Publications</a></li>
           <li><a href="#software">Software</a></li>
           <li><a href="#cv">CV</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -108,10 +108,11 @@
             <li>Machine Learning</li>
           </ul>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#publications">View Publications</a>
-            <!-- <a class="btn btn-ghost" href="assets/cv/Tatsunori_Saito_CV.pdf" target="_blank" rel="noopener">Download CV</a> -->
-          </div>
+          <p class="hero-actions">
+            <a class="arrow-link" href="publications.html">Publications <span aria-hidden="true">→</span></a>
+            <a class="arrow-link" href="#research">Research <span aria-hidden="true">→</span></a>
+            <!-- <a class="arrow-link" href="assets/cv/Tatsunori_Saito_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> -->
+          </p>
 
           <ul class="social-links" aria-label="Academic profiles">
             <!-- TODO: replace placeholder profile URLs -->
@@ -177,7 +178,6 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">01</p>
           <h2 id="about-title">About</h2>
         </header>
 
@@ -236,137 +236,139 @@
     </section>
 
     <!-- ============ Research ============ -->
-    <section class="section section-alt" id="research" aria-labelledby="research-title">
+    <section class="section" id="research" aria-labelledby="research-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">02</p>
           <h2 id="research-title">Research</h2>
           <p class="section-intro">
-            My research aims to turn radio signals into reliable measurements of human state.
-            Below are the main directions I am currently pursuing.
+            My research aims to turn radio signals into reliable measurements of human state:
+            how a person breathes, how the heart beats, and how the body moves.
           </p>
         </header>
 
-        <div class="card-grid">
-          <article class="research-card reveal">
-            <div class="card-figure" aria-hidden="true">
-              <img src="assets/img/research/contactless-vital-sign-monitoring.webp"
-                   width="1774" height="887" alt="" loading="lazy" decoding="async">
+        <!-- Research figures are made from real data; see README.md, "Research figures". -->
+        <article class="research-topic is-stacked reveal" aria-labelledby="topic-vital">
+          <div class="research-text">
+            <h3 id="topic-vital">Contactless Vital-Sign Monitoring</h3>
+            <p>
+              Estimating respiration and heart rate from the chest-wall displacement captured by
+              continuous-wave and FMCW radar, with robust phase extraction and harmonic suppression
+              for accurate beat-to-beat measurement.
+            </p>
+            <p class="research-keywords">CW and FMCW radar · Phase unwrapping · HRV</p>
+          </div>
+          <figure class="fig">
+            <div class="fig-body">
+              <picture>
+                <source media="(max-width: 720px)" srcset="assets/img/research/vital-signs-narrow.svg" width="418" height="437">
+                <img class="fig-img" src="assets/img/research/vital-signs.svg" width="1029" height="304" loading="lazy"
+                     alt="Three traces over twelve seconds: chest displacement of about 2 mm, a smooth respiration wave with two breaths, and a heartbeat wave of about 0.05 mm whose peaks follow the dashed ECG R-peaks. Heart rate 70.8 bpm from radar, 70.7 bpm from ECG.">
+              </picture>
             </div>
-            <div class="card-body">
-              <p class="card-tag">Vital Signs</p>
-              <h3>Contactless Vital-Sign Monitoring</h3>
-              <p>
-                Estimating respiration and heart rate from the chest-wall displacement captured by
-                mmWave radar, with robust phase extraction and harmonic suppression for accurate
-                beat-to-beat measurement.
-              </p>
-              <ul class="card-keywords">
-                <li>FMCW radar</li><li>Phase unwrapping</li><li>HRV</li>
-              </ul>
-            </div>
-          </article>
+            <figcaption>
+              <b>Figure 1.</b> Twelve seconds of chest motion measured by a 24&nbsp;GHz continuous-wave radar.
+              The displacement separates into respiration and a heartbeat component whose beats line up with
+              the ECG R-peaks (dashed). Over the surrounding 20-s window the model estimates 70.8&nbsp;bpm;
+              the ECG gives 70.7&nbsp;bpm. Data: Schellenberger et al., <i>Scientific Data</i>, 2020
+              (<a href="https://doi.org/10.6084/m9.figshare.12186516">dataset</a>,
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>), excerpted and filtered.
+            </figcaption>
+          </figure>
+        </article>
 
-          <article class="research-card reveal">
-            <div class="card-figure" aria-hidden="true">
-              <img src="assets/img/research/mmwave-human-sensing.webp"
-                   width="1774" height="887" alt="" loading="lazy" decoding="async">
+        <article class="research-topic is-stacked reveal" aria-labelledby="topic-human">
+          <div class="research-text">
+            <h3 id="topic-human">mmWave Human Sensing</h3>
+            <p>
+              Detecting, localizing, and tracking people from sparse radar point clouds and
+              range–Doppler–angle maps, enabling privacy-preserving presence, posture, and
+              activity recognition indoors. Recent work estimates the 3-D positions of body
+              joints directly from range–Doppler maps.
+            </p>
+            <p class="research-keywords">MIMO radar · Point clouds · Tracking · 3-D pose estimation</p>
+          </div>
+          <!--
+            Real data, one picture per radar frame (15 Hz, nothing interpolated). main.js plays it while it
+            is on screen and pauses it off screen; visitors who ask for reduced motion see the still (poster)
+            until they press Play.
+          -->
+          <figure class="fig fig-motion" data-motion>
+            <div class="fig-body">
+              <div class="motion-labels" aria-hidden="true">
+                <span>Range–Doppler map <span class="motion-axes">range ↑ · velocity →</span></span>
+                <span>3-D pose</span>
+              </div>
+              <video class="motion-video" width="1280" height="640" muted loop playsinline preload="none" controls
+                     poster="assets/img/research/pose-lunge-poster.webp"
+                     aria-label="Range–Doppler maps of a person doing a forward lunge, next to the 3-D pose estimated from them and the motion-capture pose.">
+                <source src="assets/video/pose-lunge.webm" type="video/webm">
+                <source src="assets/video/pose-lunge.mp4" type="video/mp4">
+              </video>
+              <div class="motion-key">
+                <span class="motion-scale"><span>0</span><i class="motion-bar" aria-hidden="true"></i><span>40&nbsp;dB SNR</span></span>
+                <span class="motion-legend"><i class="key-est" aria-hidden="true"></i>Radar estimate</span>
+                <span class="motion-legend"><i class="key-gt" aria-hidden="true"></i>Motion capture</span>
+                <button class="motion-toggle" type="button" hidden>Pause</button>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-tag">Human Sensing</p>
-              <h3>mmWave Human Sensing</h3>
-              <p>
-                Detecting, localizing, and tracking people from sparse radar point clouds and
-                range–Doppler–angle maps, enabling privacy-preserving presence, posture, and
-                activity recognition indoors.
-              </p>
-              <ul class="card-keywords">
-                <li>MIMO radar</li><li>Point clouds</li><li>Tracking</li>
-              </ul>
-            </div>
-          </article>
+            <figcaption>
+              <b>Figure 2.</b> A forward lunge seen by a 60&nbsp;GHz radar: range–Doppler maps (left) and the
+              3-D pose estimated from them (blue) against motion capture (grey), frame by frame for four seconds
+              at the radar's 15&nbsp;frames per second. Mean joint error over these frames: 46.5&nbsp;mm.
+              Adapted from mmRadPose (Engel et al., 2025, <a href="https://doi.org/10.5281/zenodo.14738837">dataset</a>,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>); this animation
+              and its still picture are shared under the same license.
+            </figcaption>
+          </figure>
+        </article>
 
-          <article class="research-card reveal">
-            <div class="card-figure" aria-hidden="true">
-              <img src="assets/img/research/learning-based-radar-signal-processing.webp"
-                   width="1774" height="887" alt="" loading="lazy" decoding="async">
-            </div>
-            <div class="card-body">
-              <p class="card-tag">Machine Learning</p>
-              <h3>Learning-Based Radar Signal Processing</h3>
-              <p>
-                Designing deep-learning models that operate directly on radar signals, improving
-                robustness to motion artifacts, clutter, and multi-person interference while staying
-                light enough for edge devices.
-              </p>
-              <ul class="card-keywords">
-                <li>Deep learning</li><li>Denoising</li><li>Edge AI</li>
-              </ul>
-            </div>
+        <div class="research-pair">
+          <article class="research-text reveal" aria-labelledby="topic-learning">
+            <h3 id="topic-learning">Learning-Based Radar Signal Processing</h3>
+            <p>
+              Designing deep-learning models that operate directly on radar signals, improving
+              robustness to motion artifacts, clutter, and multi-person interference while staying
+              light enough for edge devices.
+            </p>
+            <p class="research-keywords">Deep learning · Denoising · Edge AI</p>
           </article>
-
-          <article class="research-card reveal">
-            <div class="card-figure" aria-hidden="true">
-              <img src="assets/img/research/healthcare-daily-life-monitoring.webp"
-                   width="1774" height="887" alt="" loading="lazy" decoding="async">
-            </div>
-            <div class="card-body">
-              <p class="card-tag">Applications</p>
-              <h3>Healthcare &amp; Daily-Life Monitoring</h3>
-              <p>
-                Bringing radar sensing into real environments — sleep monitoring, elderly care, and
-                in-vehicle occupant sensing — and validating against clinical reference devices
-                in long-term studies.
-              </p>
-              <ul class="card-keywords">
-                <li>Sleep</li><li>Elderly care</li><li>In-cabin sensing</li>
-              </ul>
-            </div>
+          <article class="research-text reveal" aria-labelledby="topic-health">
+            <h3 id="topic-health">Healthcare &amp; Daily-Life Monitoring</h3>
+            <p>
+              Bringing radar sensing into real environments — sleep monitoring, elderly care, and
+              in-vehicle occupant sensing — and validating against clinical reference devices
+              in long-term studies.
+            </p>
+            <p class="research-keywords">Sleep · Elderly care · In-cabin sensing</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ Publications ============ -->
+    <!-- ============ Publications (selected) ============ -->
     <section class="section" id="publications" aria-labelledby="pub-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">03</p>
           <h2 id="pub-title">Publications</h2>
           <p class="section-intro">
-            Journal papers, international conference papers, and domestic conference
-            presentations (in Japanese).
+            Selected recent papers. The complete list — journal papers, international conference
+            papers, and domestic presentations — is on the <a href="publications.html">publications page</a>.
           </p>
         </header>
 
-        <div class="pub-filters reveal" role="group" aria-label="Filter publications">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="journal" aria-pressed="false">Journal</button>
-          <button type="button" class="filter-btn" data-filter="international" aria-pressed="false">International Conference</button>
-          <button type="button" class="filter-btn" data-filter="domestic" aria-pressed="false">Domestic Conference</button>
-          <button type="button" class="filter-btn filter-first" data-filter-first aria-pressed="false">First-authored only</button>
-        </div>
-
-        <!--
-          Publications, grouped by year (newest first). Within a year: journal → international → domestic.
-          Entry: <li class="pub" data-type="journal|international|domestic" [data-first="true"] [lang="ja"]>
-          Wrap your own name in <span class="me">…</span>. Filter counts are computed by JS.
-        -->
-        <div class="pub-groups">
-          <div class="pub-year-group reveal" data-year="2026">
-            <h3 class="pub-year">2026</h3>
-            <ol class="pub-list">
-              <li class="pub" data-type="journal" data-first="true">
-                <span class="pub-venue-badge badge-journal">Journal</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Compact MIMO FMCW Radar for Locating Multiple People and Separate Detection of Vital Signs</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span> and Takeshi Toda</p>
-                  <p class="pub-venue"><em>IEICE Transactions on Communications</em>, vol. E109-B, no. 10, pp. 1254–1266, Oct. 2026.</p>
-                  <div class="pub-links">
-                    <a href="https://doi.org/10.23919/transcom.2025ebp3160" class="pub-link" target="_blank" rel="noopener">DOI</a>
-                    <button type="button" class="pub-link bib-toggle" aria-expanded="false">BibTeX</button>
-                  </div>
-                  <pre class="bibtex" hidden><code>@article{saito2026compact,
+        <!-- Two or three papers. Copy entries from publications.html; the label is the type. -->
+        <ol class="pub-list pub-selected reveal">
+          <li class="pub" data-type="journal" data-first="true">
+            <p class="pub-id"><span class="pub-key">Journal</span><span class="pub-year">2026</span></p>
+            <div class="pub-main">
+              <p class="pub-title">A Compact MIMO FMCW Radar for Locating Multiple People and Separate Detection of Vital Signs</p>
+              <p class="pub-authors"><span class="me">Tatsunori Saito</span> and Takeshi Toda</p>
+              <p class="pub-venue"><em>IEICE Transactions on Communications</em>, vol. E109-B, no. 10, pp. 1254–1266, Oct. 2026.</p>
+              <p class="pub-links">
+                <a href="https://doi.org/10.23919/transcom.2025ebp3160" class="pub-link" target="_blank" rel="noopener">DOI</a>
+                <button type="button" class="pub-link bib-toggle" aria-expanded="false">BibTeX</button>
+              </p>
+              <pre class="bibtex" hidden><code>@article{saito2026compact,
   author  = {Saito, Tatsunori and Toda, Takeshi},
   title   = {A Compact MIMO FMCW Radar for Locating Multiple People and Separate Detection of Vital Signs},
   journal = {IEICE Transactions on Communications},
@@ -375,348 +377,28 @@
   pages   = {1254--1266},
   year    = {2026}
 }</code></pre>
-                </div>
-              </li>
-              <li class="pub" data-type="international" data-first="true">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">RDLAT: A Latent Transformer for 3D Human Pose Estimation from Radar Range-Doppler Maps</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span> and Tomoaki Ohtsuki</p>
-                  <p class="pub-venue"><em>2026 IEEE Global Communications Conference (GLOBECOM)</em>, Macau, China, Dec. 2026.</p>
-                  <!-- Add a DOI link and BibTeX once the paper is on IEEE Xplore. -->
-                </div>
-              </li>
-              <li class="pub" data-type="international" data-first="true">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">Sparse Radar Tokens for Efficient 3-D Human Pose Estimation with mmWave Radar</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span> and Tomoaki Ohtsuki</p>
-                  <p class="pub-venue"><em>2026 IEEE SENSORS</em>, Rotterdam, Netherlands, Oct. 2026.</p>
-                  <!-- Add a DOI link and BibTeX once the paper is on IEEE Xplore. -->
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">小型ミリ波レーダにおける潜在表現に基づく人体骨格推定</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 長山颯良, 戸田健</p>
-                  <p class="pub-venue"><em>2026年 電子情報通信学会総合大会</em>, B-19-15, 2026年3月.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="pub-year-group reveal" data-year="2025">
-            <h3 class="pub-year">2025</h3>
-            <ol class="pub-list">
-              <li class="pub" data-type="journal">
-                <span class="pub-venue-badge badge-journal">Journal</span>
-                <div class="pub-main">
-                  <p class="pub-title">Stability-Enhanced Human Activity Recognition With a Compact Few-Channel mm-Wave FMCW Radar</p>
-                  <p class="pub-authors">Xuanyu Peng, Yaokun Hu, Ting Liu, Ying Wu, <span class="me">Tatsunori Saito</span>, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>IEEE Transactions on Radar Systems</em>, vol. 3, pp. 360–378, 2025.</p>
-                  <div class="pub-links">
-                    <a href="https://doi.org/10.1109/TRS.2025.3539289" class="pub-link" target="_blank" rel="noopener">DOI</a>
-                    <button type="button" class="pub-link bib-toggle" aria-expanded="false">BibTeX</button>
-                  </div>
-                  <pre class="bibtex" hidden><code>@article{peng2025stability,
-  author  = {Peng, Xuanyu and Hu, Yaokun and Liu, Ting and Wu, Ying and Saito, Tatsunori and Toda, Takeshi},
-  title   = {Stability-Enhanced Human Activity Recognition With a Compact Few-Channel mm-Wave FMCW Radar},
-  journal = {IEEE Transactions on Radar Systems},
-  volume  = {3},
-  pages   = {360--378},
-  year    = {2025}
-}</code></pre>
-                </div>
-              </li>
-              <li class="pub" data-type="international" data-first="true">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">Hierarchical Unified Spatial Representation Learning for mm-Wave Radar Pose Estimation</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Sora Nagayama, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 6th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2025)</em>, P1-13, Nov. 2025.</p>
-                  <p class="pub-award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>Best Student Award</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">Enhanced Evaluation: 3D Pose Estimation of 18 Skeletal Joints Using mm-Wave Radar with Deep Learning</p>
-                  <p class="pub-authors">Sora Nagayama, <span class="me">Tatsunori Saito</span>, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 6th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2025)</em>, P1-04, Nov. 2025.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study of Improved Remote Heart Rate Estimation Method with A 60 GHz In-phase Sensor Module</p>
-                  <p class="pub-authors">Yuto Imada, <span class="me">Tatsunori Saito</span>, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 6th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2025)</em>, P1-05, Nov. 2025.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study of Phase Selection and Accumulation Methods on Heart Rate Estimation with A Pulse Sensor</p>
-                  <p class="pub-authors">Taiyo Takahashi, <span class="me">Tatsunori Saito</span>, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 6th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2025)</em>, P1-08, Nov. 2025.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">Experimental Evaluation of Continuous Cuffless Blood Pressure Estimation from ECG and PPG Signals</p>
-                  <p class="pub-authors">Takahiro Ishimoto, <span class="me">Tatsunori Saito</span>, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 6th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2025)</em>, P1-11, Nov. 2025.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study of Heart Rate Extraction from Noise Rich Signal Obtained with A 60 GHz Pulse Sensor</p>
-                  <p class="pub-authors">Shoei Sato, <span class="me">Tatsunori Saito</span>, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 6th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2025)</em>, P1-15, Nov. 2025.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波レーダの2D角度統合表現による姿勢推定に関する基礎検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 長山颯良, 戸田健</p>
-                  <p class="pub-venue"><em>2025年 電子情報通信学会ソサイエティ大会</em>, B-19-07, 2025年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">深層学習を用いたミリ波イメージングレーダによる骨格18関節の3次元姿勢推定に関する一検討</p>
-                  <p class="pub-authors">長山颯良, <span class="me">齊藤龍憲</span>, 戸田健</p>
-                  <p class="pub-venue"><em>2025年 電子情報通信学会ソサイエティ大会</em>, B-19-08, 2025年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">機械学習を用いたECG及びPPG信号からの連続カフレス血圧推定に関する一検討</p>
-                  <p class="pub-authors">石本尚寛, <span class="me">齊藤龍憲</span>, 戸田健</p>
-                  <p class="pub-venue"><em>2025年 電子情報通信学会ソサイエティ大会</em>, B-19-09, 2025年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">実数部検波の60GHz帯センサモジュールによる非接触心拍推定の一評価</p>
-                  <p class="pub-authors">今田結大, <span class="me">齊藤龍憲</span>, 戸田健</p>
-                  <p class="pub-venue"><em>2025年 電子情報通信学会ソサイエティ大会</em>, B-19-05, 2025年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">3Dミリ波レーダによる複数人非接触バイタルサイン検出の基礎検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 彭璇宇, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2025年 電子情報通信学会総合大会</em>, B-19-09, 2025年3月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波レーダによる条件付きGANベースのECG信号再構成に関する検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 彭璇宇, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>電子情報通信学会技術研究報告 (IEICE Technical Report)</em>, MICT2025-12, 2025年3月.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="pub-year-group reveal" data-year="2024">
-            <h3 class="pub-year">2024</h3>
-            <ol class="pub-list">
-              <li class="pub" data-type="journal" data-first="true">
-                <span class="pub-venue-badge badge-journal">Journal</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study on Adaptively Adjusting Phases Accumulative Number for Remote Heart-Rate Sensing with mm-wave Multi-Chirp FMCW Radar</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>IEICE Communications Express</em>, vol. 13, no. 7, pp. 248–251, Jul. 2024.</p>
-                  <div class="pub-links">
-                    <a href="https://doi.org/10.23919/comex.2024XBL0061" class="pub-link" target="_blank" rel="noopener">DOI</a>
-                    <button type="button" class="pub-link bib-toggle" aria-expanded="false">BibTeX</button>
-                  </div>
-                  <pre class="bibtex" hidden><code>@article{saito2024adaptive,
-  author  = {Saito, Tatsunori and Hu, Yaokun and Toda, Takeshi},
-  title   = {A Study on Adaptively Adjusting Phases Accumulative Number for Remote Heart-Rate Sensing with mm-wave Multi-Chirp FMCW Radar},
-  journal = {IEICE Communications Express},
-  volume  = {13},
-  number  = {7},
-  pages   = {248--251},
-  year    = {2024}
-}</code></pre>
-                </div>
-              </li>
-              <li class="pub" data-type="international" data-first="true">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study on Chirp Selection Diversity to Improving Estimation Accuracy in Non-contact Heart Rate Measurement based on mm-Wave Multi-Chirp FMCW Radar</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 5th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2024)</em>, P3-14, Nov. 2024.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international" data-first="true">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study of MIMO Antenna Array Control for Estimating Multi-Person Locations and Vital Signs based on 3D mm-Wave Radar</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Xuanyu Peng, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>2024 International Symposium on Antennas and Propagation (ISAP)</em>, Incheon, Korea, pp. 1–2, Nov. 2024.</p>
-                  <div class="pub-links">
-                    <a href="https://doi.org/10.1109/ISAP62502.2024.10846588" class="pub-link" target="_blank" rel="noopener">DOI</a>
-                    <button type="button" class="pub-link bib-toggle" aria-expanded="false">BibTeX</button>
-                  </div>
-                  <pre class="bibtex" hidden><code>@inproceedings{saito2024mimo,
-  author    = {Saito, Tatsunori and Peng, Xuanyu and Hu, Yaokun and Toda, Takeshi},
-  title     = {A Study of MIMO Antenna Array Control for Estimating Multi-Person Locations and Vital Signs based on 3D mm-Wave Radar},
-  booktitle = {2024 International Symposium on Antennas and Propagation (ISAP)},
-  pages     = {1--2},
-  year      = {2024}
-}</code></pre>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study on Null Forming based Near-target Separation in Non-contact Vital Signs Detection Using mm-Wave 3D MIMO Radar</p>
-                  <p class="pub-authors">Haoran Liu, <span class="me">Tatsunori Saito</span>, Kosuke Otsu, Xuanyu Peng, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 5th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2024)</em>, P3-29, Nov. 2024.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study on Outlier Filtering for Estimated Heart Rate in mm-Wave Radar based Vital Signs Sensing</p>
-                  <p class="pub-authors">Sora Nagayama, <span class="me">Tatsunori Saito</span>, Kosuke Otsu, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 5th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2024)</em>, P3-28, Nov. 2024.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Study on Improved Heart IMF Selection Method for ICEEMDAN in Non-contact Heart Rate Measurement Using mm-Wave Radar</p>
-                  <p class="pub-authors">Yuto Imada, <span class="me">Tatsunori Saito</span>, Kosuke Otsu, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 5th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2024)</em>, P3-33, Nov. 2024.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="international">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">A Comparison of Computational Time and Estimation Accuracy Between ICEEMDAN and VMD in mm-wave Radar based Heart Rate Measurement</p>
-                  <p class="pub-authors">Takahiro Ishimoto, <span class="me">Tatsunori Saito</span>, Kosuke Otsu, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>The 5th IEICE-CS International Conference on Emerging Technologies for Communications (ICETC2024)</em>, P3-32, Nov. 2024.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">3Dミリ波レーダを用いた非接触バイタルサイン検出においてMVDR beamformingを用いた複数人の分離検出に関する基礎検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 彭璇宇, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>電子情報通信学会技術研究報告 (IEICE Technical Report)</em>, MICT2024-43, 2024年12月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">3Dミリ波レーダを用いた非接触バイタル検出において仮想アンテナ制御に関する基礎検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 彭璇宇, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2024年 電子情報通信学会ソサイエティ大会</em>, B-19-11, 2024年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波3D MIMOレーダを用いた非接触バイタルサイン検出において近接ターゲットのヌルフォーミングによる分離に関する基礎検討</p>
-                  <p class="pub-authors">刘浩然, <span class="me">齊藤龍憲</span>, 大津孝介, 彭璇宇, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2024年 電子情報通信学会ソサイエティ大会</em>, B-19-10, 2024年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波レーダを用いた非接触心拍推定においてバースト的エラーの対処に関する基本検討</p>
-                  <p class="pub-authors">長山颯良, <span class="me">齊藤龍憲</span>, 大津孝介, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2024年 電子情報通信学会ソサイエティ大会</em>, B-19-12, 2024年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波レーダを用いた非接触心拍推定のICEEMDAN/FFTにおけるIMF選択及び心拍周波数推定の改善に関する一検討</p>
-                  <p class="pub-authors">今田結大, <span class="me">齊藤龍憲</span>, 大津孝介, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2024年 電子情報通信学会ソサイエティ大会</em>, B-19-13, 2024年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波レーダを用いた非接触心拍推定においてICEEMDAN及びVMDの計算時間・精度の比較に関する検討</p>
-                  <p class="pub-authors">石本尚寛, <span class="me">齊藤龍憲</span>, 大津孝介, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2024年 電子情報通信学会ソサイエティ大会</em>, B-19-14, 2024年9月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">3Dミリ波レーダを用いた非接触バイタル検出において人の推定位置及び姿勢に基づく仮想アンテナアレー制御に関する基礎検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 彭璇宇, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>電子情報通信学会技術研究報告 (IEICE Technical Report)</em>, MICT2024-18, 2024年7月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">マルチチャープFMCWレーダによる非接触心拍推定精度向上を目的としたチャープ選択ダイバーシチの一検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>電子情報通信学会技術研究報告 (IEICE Technical Report)</em>, MICT2024-1, 2024年5月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波センサを用いた非接触心拍推定において位相アンラップで生じるフェイク・ラップの補正方法に関する一検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2024年 電子情報通信学会総合大会</em>, B-19-09, 2024年3月.</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">ミリ波レーダを用いた非接触心拍推定精度について位相アンラップで生じるフェイク・アンラップの補正効果に関する一検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>電子情報通信学会技術研究報告 (IEICE Technical Report)</em>, MICT2023-46, 2024年1月.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div class="pub-year-group reveal" data-year="2023">
-            <h3 class="pub-year">2023</h3>
-            <ol class="pub-list">
-              <li class="pub" data-type="international" data-first="true">
-                <span class="pub-venue-badge badge-international">Int’l Conf.</span>
-                <div class="pub-main">
-                  <p class="pub-title">An Effect of Phase Accumulation Number Optimization for Remote Heart Rate Sensing with Multi-chirp FMCW Radar for Seated Human</p>
-                  <p class="pub-authors"><span class="me">Tatsunori Saito</span>, Yaokun Hu, and Takeshi Toda</p>
-                  <p class="pub-venue"><em>2023 International Conference on Emerging Technologies for Communications (ICETC2023)</em>, P1-19, Nov. 2023.</p>
-                  <p class="pub-award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>Student Presentation Award</p>
-                </div>
-              </li>
-              <li class="pub" data-type="domestic" data-first="true" lang="ja">
-                <span class="pub-venue-badge badge-domestic">Domestic</span>
-                <div class="pub-main">
-                  <p class="pub-title">マルチチャープFMCWレーダによる非接触心拍測定においてチャープ位相累積数の最適化に関する一検討</p>
-                  <p class="pub-authors"><span class="me">齊藤龍憲</span>, 胡尭坤, 戸田健</p>
-                  <p class="pub-venue"><em>2023年 電子情報通信学会ソサイエティ大会</em>, B-19-11, 2023年9月.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-
-        <p class="pub-empty" hidden>No publications match this filter.</p>
+            </div>
+          </li>
+          <li class="pub" data-type="international" data-first="true">
+            <p class="pub-id"><span class="pub-key">Conference</span><span class="pub-year">2026</span></p>
+            <div class="pub-main">
+              <p class="pub-title">RDLAT: A Latent Transformer for 3D Human Pose Estimation from Radar Range-Doppler Maps</p>
+              <p class="pub-authors"><span class="me">Tatsunori Saito</span> and Tomoaki Ohtsuki</p>
+              <p class="pub-venue"><em>2026 IEEE Global Communications Conference (GLOBECOM)</em>, Macau, China, Dec. 2026.</p>
+              <!-- Add a DOI link and BibTeX once the paper is on IEEE Xplore. -->
+            </div>
+          </li>
+          <li class="pub" data-type="international" data-first="true">
+            <p class="pub-id"><span class="pub-key">Conference</span><span class="pub-year">2026</span></p>
+            <div class="pub-main">
+              <p class="pub-title">Sparse Radar Tokens for Efficient 3-D Human Pose Estimation with mmWave Radar</p>
+              <p class="pub-authors"><span class="me">Tatsunori Saito</span> and Tomoaki Ohtsuki</p>
+              <p class="pub-venue"><em>2026 IEEE SENSORS</em>, Rotterdam, Netherlands, Oct. 2026.</p>
+              <!-- Add a DOI link and BibTeX once the paper is on IEEE Xplore. -->
+            </div>
+          </li>
+        </ol>
+        <p class="more-link reveal"><a class="arrow-link" href="publications.html">All publications <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -724,7 +406,6 @@
     <section class="section" id="software" aria-labelledby="software-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">04</p>
           <h2 id="software-title">Software &amp; Tools</h2>
           <p class="section-intro">
             Open-source software I develop to support research and scientific communication.
@@ -739,7 +420,7 @@
           <article class="software reveal" aria-labelledby="software-manim-studio">
             <p class="software-year">2026</p>
             <div class="software-main">
-              <p class="card-tag">Scientific Visualization</p>
+              <p class="row-label">Scientific Visualization</p>
               <h3 id="software-manim-studio">Manim Studio for PowerPoint</h3>
               <p>
                 A tool for scientific visualization in research talks and teaching. It places
@@ -755,7 +436,7 @@
               </ul>
               <p class="software-meta">Python · Windows / WSL 2 · MIT License</p>
               <div class="software-links">
-                <a class="btn btn-ghost" href="https://github.com/TatsunoriSaito/manim-studio-for-powerpoint" target="_blank" rel="noopener">
+                <a href="https://github.com/TatsunoriSaito/manim-studio-for-powerpoint" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
                   View on GitHub
                 </a>
@@ -778,11 +459,10 @@
     </section>
 
     <!-- ============ CV ============ -->
-    <section class="section section-alt" id="cv" aria-labelledby="cv-title">
+    <section class="section" id="cv" aria-labelledby="cv-title">
       <div class="container">
         <header class="section-head section-head-row reveal">
           <div>
-            <p class="section-kicker">05</p>
             <h2 id="cv-title">Curriculum Vitae</h2>
           </div>
           <!-- CV download: uncomment once assets/cv/Tatsunori_Saito_CV.pdf is ready
@@ -844,7 +524,6 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">06</p>
           <h2 id="contact-title">Contact</h2>
           <p class="section-intro">
             I welcome inquiries about research collaboration, datasets, and speaking opportunities.
@@ -852,7 +531,7 @@
         </header>
 
         <div class="contact-grid reveal">
-          <div class="contact-card">
+          <div class="contact-item">
             <h3>Email</h3>
             <!-- TODO: set your email in data-user / data-domain (assembled by JS to reduce scraping) -->
             <p>
@@ -860,7 +539,7 @@
               <a class="email-link" href="#contact" data-user="tatsunori.saito" data-domain="ohtsuki.ics.keio.ac.jp">tatsunori.saito [at] ohtsuki.ics.keio.ac.jp</a>
             </p>
           </div>
-          <div class="contact-card">
+          <div class="contact-item">
             <h3>Address</h3>
             <!-- TODO: confirm office address -->
             <address>
@@ -869,7 +548,7 @@
               3-14-1 Hiyoshi, Kohoku-ku, Yokohama, Kanagawa 223-8522, Japan
             </address>
           </div>
-          <div class="contact-card">
+          <div class="contact-item">
             <h3>Profiles</h3>
             <ul class="contact-profiles">
               <li><a href="https://www.ohtsuki.ics.keio.ac.jp/" target="_blank" rel="noopener">Ohtsuki Lab</a></li>
@@ -887,12 +566,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Tatsunori Saito</p>
-      <p class="muted">Last updated: <time datetime="2026-12">December 2026</time></p>
+      <p class="muted">Last updated: <time datetime="2027-01">January 2027</time></p>
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261231" defer></script>
+  <script src="assets/js/main.js?v=20270102" defer></script>
   <!-- Hero background (Three.js). A module, so it never blocks the page; Three.js is loaded on demand. -->
   <script type="module" src="assets/js/hero.js?v=20261218"></script>
   <!-- Scroll progress indicator (range scale at the right edge) -->
